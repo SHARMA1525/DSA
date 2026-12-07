@@ -1,0 +1,17 @@
+'''
+Problem: Running Sum of 1d Array
+Platform: LeetCode
+Problem NO: 1480
+Description: Given an array nums. We define a running sum of an array as runningSum[i] = sum(nums[0]…nums[i]). Return the running sum of nums.
+Approach: We can iterate through the array and keep a cumulative sum, updating each element to be the sum of itself and all previous elements.
+Time Complexity: O(n) where n is the number of elements in the input array, since we need to traverse the entire array once.
+space Complexity: O(1) if we modify the input array in place, otherwise O(n) if we create a new array for the running sum.
+'''
+
+def runningSum(self, nums: list[int]) -> list[int]:
+    sums = [0]*len(nums)
+    sums[0] = nums[0]
+    for i in range(1,len(nums)):
+        sums[i] = nums[i]+sums[i-1]
+    return sums
+        
