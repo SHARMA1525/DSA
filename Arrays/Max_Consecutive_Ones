@@ -1,0 +1,20 @@
+'''
+Problem: Given a binary array nums, return the maximum number of consecutive 1's in the array.
+Platform: LeetCode
+Problem NO: 485 
+Description: Given a binary array nums, return the maximum number of consecutive 1's in the array.
+Approach: We can iterate through the array, keeping track of the current count of consecutive 1's and updating the maximum count whenever we encounter a 0.
+Time Complexity: O(n) where n is the number of elements in the input array, since we need to traverse the entire array once.
+space Complexity: O(1) since we are using a constant amount of extra space  
+'''
+
+def findMaxConsecutiveOnes(self, nums: list[int]) -> int:
+    max1 = 0
+    count = 0
+    for i in range(len(nums)):
+        if nums[i] == 1:
+            count+=1
+        else:
+            count = 0
+        max1 = max(max1,count)
+    return max1
