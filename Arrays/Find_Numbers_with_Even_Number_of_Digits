@@ -1,0 +1,16 @@
+'''
+problem: Find Numbers with Even Number of Digits
+Platform: LeetCode
+Problem NO: 1295
+Description: Given an array of integers, return the number of elements that have an even number of digits.
+Approach: Iterate through the array and check the number of digits in each element.
+Time Complexity: O(n) where n is the number of elements in the input array, since we need to traverse the entire array once.
+space Complexity: O(1) since we are using a constant amount of extra space
+'''
+
+def findNumbers(nums: list[int]) -> int:
+    count = 0
+    for num in nums:
+        if len(str(num)) % 2 == 0:
+            count += 1
+    return count
