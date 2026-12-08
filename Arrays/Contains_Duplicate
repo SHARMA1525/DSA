@@ -1,0 +1,16 @@
+'''
+problem: Contains Duplicate
+Platform: LeetCode
+Problem NO: 217
+Description: Given an integer array nums, return true if any value appears at least twice in the array, and return false if every element is distinct.
+Approach: Use a set to track seen elements. If we encounter an element we've seen before, return true. If we finish iterating without finding duplicates, return false.
+Time Complexity: O(n) where n is the number of elements in the input array, since we need to traverse the entire array once.
+space Complexity: O(n) since we are using a set to store seen elements.
+'''
+
+def containsDuplicate(nums: list[int]):
+    set1 = set(nums)
+    if len(set1) == len(nums):
+        return False
+    else:
+        return True
