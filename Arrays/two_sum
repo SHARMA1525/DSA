@@ -1,0 +1,22 @@
+'''
+problem: two_sum
+Platform: LeetCode
+Problem NO: 1
+Description: Given an integer array nums and an integer target, return the indices of the two numbers such that they add up to target.
+Approach: Use a hash map to store the complement of each element and its index. For each element, check if its complement exists in the hash map. If so, return the indices. Otherwise, store the current element and its index in the hash map.
+Time Complexity: O(n) where n is the number of elements in the input array, since we need to traverse the entire array once.
+space Complexity: O(n) since we are using a hash map to store elements and their indices.
+'''
+
+def twoSum(nums: list[int], target: int):
+    dic = {}
+    for i in range(len(nums)):
+        dic[nums[i]] = i
+
+    for i in range(len(nums)):
+        j = target - nums[i]
+        if j in dic and dic[j]!=i:
+            return [i,dic[j]]
+    return []
+
+
